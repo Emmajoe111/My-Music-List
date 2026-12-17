@@ -441,3 +441,26 @@ button {
     margin-top: 10px;
     font-size: 13px;
 }
+#myListCategories {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+#myListCategories button {
+    flex: 1;
+    padding: 12px 10px;
+    border: none;
+    border-radius: 10px;
+    background: #e8e0ff;
+    color: #5b35a5;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#myListCategories button.active {
+    background: #673ab7;
+    color: white;
+}
