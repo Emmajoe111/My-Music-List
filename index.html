@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+
+    <title>My Music List</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div>
+            <h1>My Music List<span>.</span></h1>
+            <p>Your songs. Your flow.</p>
+        </div>
+
+        <button id="themeToggle" class="theme-btn">☾</button>
+    </header>
+
+    <main>
+
+        <!-- HOME -->
+        <section id="homePage" class="page active">
+
+            <div class="search-box">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search song title..."
+                >
+            </div>
+
+            <div class="categories" id="categories">
+                <button class="category active" data-category="all">All</button>
+                <button class="category" data-category="worship">Worship</button>
+                <button class="category" data-category="makossa">Makossa</button>
+                <button class="category" data-category="ariaria">Ariaria</button>
+            </div>
+
+            <div class="section-heading">
+                <h2 id="songHeading">All Songs</h2>
+                <span id="songCount">0 songs</span>
+            </div>
+
+            <div id="songList" class="song-list">
+                <div class="loading">Loading songs...</div>
+            </div>
+
+        </section>
+
+
+        <!-- MY LIST -->
+        <section id="myListPage" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>My List</h2>
+                    <p>Your selected songs</p>
+                </div>
+            </div>
+
+            <div class="list-actions">
+                <button id="shuffleBtn">↝ Shuffle</button>
+                <button id="clearBtn">Clear All</button>
+            </div>
+
+            <div id="mySongList" class="song-list">
+                <div class="empty">Your list is empty.</div>
+            </div>
+
+        </section>
+
+
+        <!-- LOOPS -->
+        <section id="loopsPage" class="page">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Practice Loops</h2>
+                    <p>Find your rhythm.</p>
+                </div>
+            </div>
+
+            <div class="categories loop-categories">
+                <button class="category active" data-loop="all">All</button>
+                <button class="category" data-loop="worship">Worship</button>
+                <button class="category" data-loop="makossa">Makossa</button>
+                <button class="category" data-loop="ariaria">Ariaria</button>
+                <button class="category" data-loop="general_praise">General Praise</button>
+            </div>
+
+            <div id="loopList" class="song-list">
+                <div class="loading">Loading loops...</div>
+            </div>
+
+            <div class="player" id="audioPlayer">
+                <div class="player-info">
+                    <strong id="nowPlaying">Nothing playing</strong>
+                    <span id="playerStatus">Select a loop to begin</span>
+                </div>
+
+                <audio id="audioElement"></audio>
+
+                <div class="player-controls">
+                    <button id="playPauseBtn">▶</button>
+                    <button id="stopBtn">■</button>
+                </div>
+                <div class="speed-control">
+    <label for="speedControl">Playback Speed</label>
+
+    <select id="speedControl">
+        <option value="0.5">0.5x</option>
+        <option value="0.75">0.75x</option>
+        <option value="0.9">0.9x</option>
+        <option value="1" selected>Normal (1x)</option>
+        <option value="1.1">1.1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="1.75">1.75x</option>
+        <option value="2">2x</option>
+    </select>
+</div>
+
+                <input
+                    type="range"
+                    id="progressBar"
+                    min="0"
+                    max="100"
+                    value="0"
+                >
+
+                <div class="player-bottom">
+                    <span id="currentTime">0:00</span>
+                    <span id="duration">0:00</span>
+                    <input
+                        type="range"
+                        id="volumeControl"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="1"
+                    >
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT ADMIN -->
+        <section id="contactPage" class="page">
+
+            <div class="contact-card">
+                <div class="contact-icon">✉</div>
+
+                <h2>Contact Admin</h2>
+
+                <p>
+                    Have a complaint, suggestion or a song you'd
+                    like us to add? We'd love to hear from you.
+                </p>
+
+                <button id="contactBtn">
+                    Contact Admin on WhatsApp
+                </button>
+            </div>
+
+        </section>
+        <!-- ADMIN SECTION -->
+<section id="adminPage" class="page">
+
+    <!-- ADMIN LOGIN -->
+    <div id="adminLogin" class="admin-card">
+
+        <h2>Admin Login</h2>
+        <p>Sign in to manage My Music List.</p>
+
+        <form id="adminLoginForm">
+
+            <input
+                type="email"
+                id="adminEmail"
+                placeholder="Admin email"
+                required
+            >
+
+            <input
+                type="password"
+                id="adminPassword"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">Sign In</button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+    </div>
+
+
+    <!-- ADMIN DASHBOARD -->
+    <div id="adminDashboard" style="display:none;">
+
+        <div class="section-heading">
+            <div>
+                <h2>Admin Dashboard</h2>
+                <p>Manage your music library.</p>
+            </div>
+
+            <button id="adminLogout">Logout</button>
+        </div>
+
+
+        <!-- ADD SONG -->
+        <div class="admin-card">
+
+            <h3>Add New Song</h3>
+
+            <form id="addSongForm">
+
+                <input
+                    type="text"
+                    id="songTitle"
+                    placeholder="Song title"
+                    required
+                >
+
+                <p>Select song categories:</p>
+
+                <label>
+                    <input type="checkbox" name="songCategory" value="worship">
+                    Worship
+                </label>
+
+                <label>
+                    <input type="checkbox" name="songCategory" value="makossa">
+                    Makossa
+                </label>
+
+                <label>
+                    <input type="checkbox" name="songCategory" value="ariaria">
+                    Ariaria
+                </label>
+
+                <button type="submit">Add Song</button>
+
+                <p id="songMessage"></p>
+
+            </form>
+
+        </div>
+
+
+        <!-- MANAGE SONGS -->
+        <div class="admin-card">
+
+            <h3>Manage Songs</h3>
+
+            <div id="adminSongList">
+                Loading songs...
+            </div>
+
+        </div>
+
+
+        <!-- UPLOAD LOOPS -->
+        <div class="admin-card">
+
+            <h3>Upload Practice Loop</h3>
+
+            <form id="uploadLoopForm">
+
+                <input
+                    type="text"
+                    id="loopTitle"
+                    placeholder="Loop title"
+                    required
+                >
+
+                <select id="loopCategory" required>
+                    <option value="">Select category</option>
+                    <option value="worship">Worship</option>
+                    <option value="makossa">Makossa</option>
+                    <option value="ariaria">Ariaria</option>
+                    <option value="general_praise">General Praise</option>
+                </select>
+
+                <input
+                    type="file"
+                    id="loopFile"
+                    accept="audio/*"
+                    required
+                >
+
+                <button type="submit">Upload Loop</button>
+
+                <p id="loopMessage"></p>
+
+            </form>
+
+        </div>
+
+
+        <!-- MANAGE LOOPS -->
+        <div class="admin-card">
+
+            <h3>Manage Loops</h3>
+
+            <div id="adminLoopList">
+                Loading loops...
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" data-page="homePage">
+            <span>⌂</span>
+            <small>Home</small>
+        </button>
+
+        <button class="nav-item" data-page="myListPage">
+            <span>♫</span>
+            <small>My List</small>
+        </button>
+
+        <button class="nav-item" data-page="loopsPage">
+            <span>◉</span>
+            <small>Loops</small>
+        </button>
+
+        <button class="nav-item" data-page="contactPage">
+            <span>✉</span>
+            <small>Contact Admin</small>
+        </button>
+
+    </nav>
+
+</body>
+</html>
