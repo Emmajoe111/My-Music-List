@@ -288,6 +288,7 @@ function saveMyList() {
 // DISPLAY MY LIST
 // ===================================
 
+let activeMyListCategory = "Worship";
 function renderMyList() {
 
     mySongList.innerHTML = "";
@@ -305,7 +306,13 @@ function renderMyList() {
 
     }
 
-    selectedSongs.forEach((song, index) => {
+    const categorySongs = selectedSongs.filter(song =>
+    song.categories.some(category =>
+        category.name.toLowerCase() === activeMyListCategory.toLowerCase()
+    )
+);
+
+categorySongs.forEach((song, index) => {
 
         const item = document.createElement("div");
         item.className = "song-item";
@@ -367,7 +374,49 @@ function renderMyList() {
     });
 
 }
+// ===================================
+// SHARE MY LIST
+// ===================================
 
+async function shareMyList() {
+
+    const selectedSongs = myList
+        .map(id => songs.find(song => song.id === id))
+        .filter(song => song && song.categories.some(category =>
+            category.name.toLowerCase() === activeMyListCategory.toLowerCase()
+        ));
+
+    if (selectedSongs.length === 0) {
+        alert("No songs in this category!");
+        return;
+    }
+
+    let message = `MY ${activeMyListCategory.toUpperCase()} SONGS 🎵\n\n`;
+
+    selectedSongs.forEach((song, index) => {
+        message += `${index + 1}. ${song.title}\n`;
+    });
+
+    if (navigator.share) {
+        try {
+            await navigator.share({
+                title: "My Music List",
+                text: message
+            });
+        } catch (error) {
+            console.log("Sharing cancelled or unavailable.");
+        }
+    } else {
+        await navigator.clipboard.writeText(message);
+        alert("List copied! You can now paste it anywhere.");
+    }
+}
+
+// SHARE BUTTON
+document.getElementById("shareBtn").addEventListener(
+    "click",
+    shareMyList
+);
 
 // ===================================
 // SHUFFLE AND CLEAR
@@ -1165,6 +1214,24 @@ replaceButton.addEventListener("click", () => {
     });
 
 }
+// MY LIST CATEGORY FILTER
+
+document.querySelectorAll("#myListCategories button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        activeMyListCategory = button.dataset.category;
+
+        document.querySelectorAll("#myListCategories button")
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        renderMyList();
+
+    });
+
+});
 
 // ===================================
 // START APPLICATION
